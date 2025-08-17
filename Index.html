@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Me</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f9f9f9;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background-color: #007bff;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Contact Me</h1>
+
+  <form id="contactForm" onsubmit="return sendMail()">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required />
+
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" rows="5" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+
+  <script>
+    function sendMail() {
+      const name = encodeURIComponent(document.getElementById('name').value);
+      const email = encodeURIComponent(document.getElementById('email').value);
+      const description = encodeURIComponent(document.getElementById('description').value);
+
+      const subject = 'Contact Form Message from ' + name;
+      const body = 'Name: ' + name + '%0D%0A' +
+                   'Email: ' + email + '%0D%0A%0D%0A' +
+                   'Message:%0D%0A' + description;
+
+      window.location.href = 'mailto:smansani07@gmail.com?subject=' + subject + '&body=' + body;
+
+      // prevent actual form submission
+      return false;
+    }
+  </script>
+
+</body>
+</html>
